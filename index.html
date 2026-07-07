@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>STRATA</title>
+    <style>
+      html, body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #000000;
+        cursor: crosshair;
+      }
+      #app {
+        position: fixed;
+        inset: 0;
+        background: #000000;
+      }
+      canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+      /* HUD — invisible until hover, fades in. Pure chrome, no panels. */
+      #hud {
+        position: fixed;
+        top: 12px;
+        left: 12px;
+        color: rgba(120, 220, 255, 0.0);
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 11px;
+        line-height: 1.5;
+        letter-spacing: 0.04em;
+        pointer-events: none;
+        user-select: none;
+        transition: color 220ms ease;
+        text-shadow: 0 0 8px rgba(0, 255, 255, 0.4);
+      }
+      body:hover #hud {
+        color: rgba(180, 240, 255, 0.85);
+      }
+      #title {
+        position: fixed;
+        bottom: 14px;
+        right: 16px;
+        color: rgba(120, 220, 255, 0.0);
+        font-family: ui-monospace, monospace;
+        font-size: 10px;
+        letter-spacing: 0.3em;
+        pointer-events: none;
+        user-select: none;
+        transition: color 220ms ease;
+      }
+      body:hover #title {
+        color: rgba(140, 200, 230, 0.5);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <div id="hud">
+      <div id="hud-fps">fps --</div>
+      <div id="hud-level">level --</div>
+      <div id="hud-cells">cells --</div>
+      <div id="hud-zoom">zoom --</div>
+    </div>
+    <div id="title">STRATA · scroll to zoom · drag to pan</div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
